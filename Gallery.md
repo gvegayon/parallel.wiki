@@ -65,7 +65,7 @@ drop _all
 gen long seed = .
 qui set obs `reps'
 replace seed = int((-1*`c(minlong)'-1)*runiform()) //for a number in the range of -set seed-
-gen n=_n
+gen long n=_n
 local final_seed = c(seed)
 parallel, program(do_work): do_work "`maindata'"
 mata: rseed(st_local("final_seed")) //-set seed `final_seed'- makes a mess on the screen with strL RNG states
