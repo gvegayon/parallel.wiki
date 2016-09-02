@@ -72,5 +72,42 @@ mata: rseed(st_local("final_seed")) //-set seed `final_seed'- makes a mess on th
 sort n
 ```
 
+# Generalized Append
+If your data named in an easy manner then `parallel append` can help. A more general solution is sketched out here. First, we review a simple application of `parallel append`.
+
+```
+//files 2008_01/income.dta, ..., 2012_12/income.dta
+program def myprogram
+	gen female = (gender == "female")
+	collapse (mean) income, by(female) fast
+end
+parallel append, do(myprogram) prog(myprogram) e("%g_%02.0f/income.dta, 2008/2012, 1/12")
+```
+
+Here is a more general solution. It requires the user to be able to load the names of the files into the current data
+```
+//Load files names into the variable filenames (this will depend on the use-case).
+program def myprogram2
+	local N = _n
+	tempfile accumulated
+	forval i=1/`N'{
+		preserve
+		local fn = filename[`i']
+		use "`fn'", clear
+
+		//do the real work
+		gen female = (gender == "female")
+		collapse (mean) income, by(female) fast
+
+		cap append `accumulated'
+		save `accumulated', replace
+		restore
+	}
+	use `accumulated', clear
+end
+parallel prog(myprogram2) : myprogram2
+```
+
+
 # Parallelizing a module
 Check for parallel program and NUM clusters global
