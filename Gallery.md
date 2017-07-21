@@ -182,9 +182,11 @@ parallel prog(myprogram2) : myprogram2
 # Parallelizing a module
 Check for parallel program and NUM clusters global
 
-# Other projects using `parallel`
+# Other Stata modules using `parallel`
 
-- _EVENTSTUDY2_: Stata module to perform event studies with complex test statistics https://ideas.repec.org/c/boc/bocode/s458086.html
+- _EVENTSTUDY2_: Perform event studies with complex test statistics https://ideas.repec.org/c/boc/bocode/s458086.html
 
-- _MIPARALLEL_: Stata module to perform parallel estimation for multiple imputed datasets https://ideas.repec.org/c/boc/bocode/s457822.html
+- _MIPARALLEL_: Perform parallel estimation for multiple imputed datasets https://ideas.repec.org/c/boc/bocode/s457822.html
+
+- _Synth\_Runner_: Performs multiple Synthetic Control estimations for permutation testing https://github.com/bquistorff/synth_runner
 
