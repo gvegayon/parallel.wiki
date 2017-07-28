@@ -1,5 +1,9 @@
 Here are some examples of ways of parallelizing code.
 
+1. [Reproducible results with RNGs](#reproducible-results-with-rngs)
+2. [Example using `pll_instance` macros](#example-using-pll_instance-macros)
+3. [Generalized Append](#generalized-append)
+
 # Reproducible results with RNGs
 In a non-parallel program it is easy to get reproducible results when using random number generators by setting the initial seed. When parallelized, it is also advantageous to have the results reproducible no matter the number of clusters. To do this, provide the seed for each repetition. The easiest way to do this is to save your data to a (temp) file and construct the in-memory dataset as the seeds for all the repetitions. `parallel` will then split that up among the clusters. 
 
@@ -72,7 +76,7 @@ mata: rseed(st_local("final_seed")) //-set seed `final_seed'- makes a mess on th
 sort n
 ```
 
-## Example using `pll_instance` macros
+# Example using `pll_instance` macros
 
 A lot of users sometimes need a more tailored solution using parallel. A good way of achieving such is by using `pll_instance` and `PLL_CLUSTERS` macros that are generated within each instance. Here is a trivial but perhaps useful example doing such
 
@@ -177,16 +181,4 @@ program def myprogram2
 end
 parallel prog(myprogram2) : myprogram2
 ```
-
-
-# Parallelizing a module
-Check for parallel program and NUM clusters global
-
-# Other Stata modules using `parallel`
-
-- _EVENTSTUDY2_: Perform event studies with complex test statistics https://ideas.repec.org/c/boc/bocode/s458086.html
-
-- _MIPARALLEL_: Perform parallel estimation for multiple imputed datasets https://ideas.repec.org/c/boc/bocode/s457822.html
-
-- _Synth\_Runner_: Performs multiple Synthetic Control estimations for permutation testing https://github.com/bquistorff/synth_runner
 
