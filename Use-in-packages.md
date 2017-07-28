@@ -1,3 +1,6 @@
+# Parallelizing a module
+Check for parallel program and NUM clusters global
+
 # Stata modules using `parallel`
 
 - _EVENTSTUDY2_: Perform event studies with complex test statistics https://ideas.repec.org/c/boc/bocode/s458086.html
