@@ -1,4 +1,4 @@
-Here are some examples of ways of parallelizing code.
+Here are some examples of ways of parallelizing code. Also see the examples in the help file ([html version](https://rawgit.com/gvegayon/parallel/master/ado/parallel.html)).
 
 1. [Reproducible results with RNGs](#reproducible-results-with-rngs)
 2. [Example using `pll_instance` macros](#example-using-pll_instance-macros)
