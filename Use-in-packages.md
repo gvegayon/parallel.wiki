@@ -1,5 +1,5 @@
 # Parallelizing a module
-Check for parallel program and NUM clusters global
+Check for `parallel` program and `PLL_CLUSTERS` global.
 
 # Stata modules using `parallel`
 
